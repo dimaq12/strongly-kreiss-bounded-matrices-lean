@@ -1,0 +1,356 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Strongly Kreiss bounded matrices: linear growth in the dimension, the constant one, and Cayley transforms},
+  pdfauthor={Dmitry Serikov}
+}
+\emergencystretch=3em
+\allowdisplaybreaks
+\renewcommand{\theenumi}{\roman{enumi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Ks}{\mathcal{K}_s}
+\newcommand{\Kr}{\mathcal{K}}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leannote}[1]{\par\smallskip{\footnotesize\raggedright\noindent\emph{Lean:} #1.\par}\smallskip}
+\title[Strongly Kreiss bounded matrices]{Strongly Kreiss bounded matrices: linear growth in the dimension, the constant one, and Cayley transforms}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 47A10; Secondary 15A60, 46B15, 47A12, 47D06, 65J08, 68V20}
+\keywords{strong Kreiss condition, Kreiss matrix theorem, numerical radius, conditional basis, Cayley transform, formal proof}
+\begin{document}
+\begin{abstract}
+Lorist, Meyries and Veraar proved that the linear dependence on the dimension in the Kreiss matrix theorem cannot be replaced by a smaller power under the strong Kreiss condition, even for the Euclidean norm. On $\ell^1_d$ the linear order itself occurs at a fixed constant: for every $\delta>0$ there is an operator with strong Kreiss constant at most $3+\delta$ and with a power of norm exactly $2d-1$. Renorming the space makes the strong Kreiss constant equal to one and keeps a power of norm at least $(2d-1)/(3+\delta)$. On Hilbert spaces we lower the constant $50$ in the theorem of Lorist, Meyries and Veraar to $6+\delta$, and we give the uniform Kreiss bound for Cayley transforms of their matrices with constant $2\pi$. We also record the classical contrast at constant one on Hilbert spaces, where $\Ks(T)=1$ means that the numerical radius is at most one and all powers have norm at most $2$ by Berger's inequality, whereas every larger constant allows polynomial growth in the dimension. All theorems stated with a Lean reference are formalised in Lean~4 with Mathlib.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $T$ be a bounded operator on a complex Banach space $X\neq\{0\}$. Its \emph{strong Kreiss constant} $\Ks(T)$ is the least $K\le\infty$ such that $\sigma(T)$ lies in the closed unit disc and
+\begin{equation}\label{eq:res}
+\nrm{(z-T)^{-k}}\le\frac{K}{(\abs z-1)^k}\qquad(\abs z>1,\ k\ge1);
+\end{equation}
+the \emph{Kreiss constant} $\Kr(T)$ is defined in the same way with $k=1$ only. One has $\Kr(T)\le\Ks(T)\le\sup_m\nrm{T^m}$. If $\dim X=d$, the Kreiss matrix theorem in the form of LeVeque and Trefethen \cite{LT84} and Spijker \cite{Sp91} gives
+\begin{equation}\label{eq:kmt}
+\sup_{m\ge0}\nrm{T^m}\le\ee\,d\,\Kr(T);
+\end{equation}
+see \cite[Section~1]{DLV24} for arbitrary norms.
+
+Deng, Lorist and Veraar \cite[Problem~5.7]{DLV24} asked for the best $\theta\in(0,1]$ such that $\nrm{T^m}\le Cd^\theta$ for strongly Kreiss bounded operators on $d$-dimensional spaces. Lorist, Meyries and Veraar answered this question.
+
+\begin{theorem}[{\cite[Theorem~1.6]{LMV26}}]\label{thm:lmv}
+Let $\alpha\in(0,1)$. There are $T_n\in M_{2n}(\C)$, $n\ge1$, with unimodular eigenvalues such that, for the Euclidean operator norm,
+\[
+\Ks(T_n)\le1+50\,\frac{\alpha}{1-\alpha},\qquad \sup_m\nrm{T_n^m}\ge\tfrac12n^\alpha .
+\]
+\end{theorem}
+
+Thus the optimal exponent is $1$ \cite{LMV26}. As $\alpha\to1$ the bound for $\Ks(T_n)$ tends to infinity. For matrices with unimodular spectrum on a Hilbert space (or more generally a uniformly convex space), Nikolski \cite{Nik13} proved sublinear dimension growth controlled by the basis constant of the eigenvectors, and conjectured that on Hilbert and uniformly convex spaces the growth of $\sup_m\nrm{T^m}$ is always sublinear in the dimension at a fixed Kreiss constant. In \cite{LMV26} the construction on Hilbert spaces uses bases with uniformly bounded partial sum projections, whose conditionality constants in superreflexive spaces are $O(n^\beta)$ for some $\beta<1$. Theorem~\ref{thm:l1} below shows that uniform convexity is needed even under the strong Kreiss condition: in $\ell^1_d$ this obstruction disappears.
+
+\begin{theorem}\label{thm:l1}
+For every $d\ge1$ and $\delta>0$ there are an operator $T$ on $\ell^1_d$ and $N\in\N$ with
+\[
+\Ks(T)\le3+\delta,\qquad \nrm{T^N}=\sup_{m\ge0}\nrm{T^m}=2d-1,\qquad T^{2N}=1.
+\]
+\end{theorem}
+\leannote{\lean{ellOne_linear_growth}}
+
+By \eqref{eq:kmt} the order $d$ is optimal, and the theorem is consistent with \eqref{eq:kmt}, since $2d-1\le\ee(3+\delta)d$. For the ordinary Kreiss constant, Kraaijevanger \cite{Kr94} showed that for any fixed $K\ge\pi+1$ a linear dependence on the dimension is best possible; here Theorem~\ref{thm:l1} achieves linear growth on $\ell^1_d$ already with strong Kreiss constant at most $3+\delta<\pi+1$. By duality Theorem~\ref{thm:l1} holds for $\ell^\infty_d$ as well.
+
+Strong Kreiss boundedness can be turned into strong Kreiss constant one by a change of the norm (Proposition~\ref{prop:renorm}). Notice that in every Banach space $\Kr(T)=1$ if and only if $\Ks(T)=1$, since $\nrm{(z-T)^{-1}}\le(\abs z-1)^{-1}$ implies \eqref{eq:res} with $K=1$ by submultiplicativity; equivalently, the Lumer numerical range of $T$ lies in the closed unit disc \cite{BD71}. Thus Corollary~\ref{cor:one} is a dimension-quantitative form of the classical fact that the power inequality does not extend to general normed spaces (Crabb \cite{Cr71}; see also \cite{BD71}).
+
+\begin{corollary}\label{cor:one}
+For every $d\ge1$ and $\delta>0$ there are a $d$-dimensional normed space $Y$, an operator $T$ on $Y$ and $N\in\N$ with $\nrm{\ee^{zT}}\le\ee^{\abs z}$ for all $z\in\C$, that is $\Ks(T)=1$, and
+\[
+\nrm{T^N}\ge\frac{2d-1}{3+\delta}.
+\]
+\end{corollary}
+\leannote{\lean{linear_growth_constant_one}}
+
+On Hilbert spaces the situation at the constant one is entirely different.
+
+\begin{theorem}\label{thm:hilbert}
+\begin{enumerate}
+\item\label{it:one} Let $T$ be a bounded operator on a Hilbert space $H\ne\{0\}$. Then $\Ks(T)=1$ if and only if the numerical radius of $T$ is at most $1$, and in this case $\nrm{T^m}\le2$ for all $m\ge0$. The bound $2$ is attained on $\C^2$.
+\item\label{it:above} Let $K>1$ and $\delta>0$, and put $a=\frac{K-1}{K+5+\delta}\in(0,1)$. For every $n\ge1$ there is $T\in M_{2n}(\C)$ with $\Ks(T)\le K$ and $\nrm{T^N}\ge\bigl(\frac{n+1}2\bigr)^{a}$ for some $N$.
+\end{enumerate}
+\end{theorem}
+\leannote{\lean{expBound_one_iff}, \lean{norm_pow_le_two_of_expBound_one}, \lean{matrix_norm_pow_le_two}, \lean{twoNilpotent_sharp}, \lean{hilbert_growth_above_one}}
+
+Part~(\ref{it:one}) is classical (and, since $\Kr(T)=1\iff\Ks(T)=1$, concerns the ordinary Kreiss constant as well): it combines Lumer--Phillips dissipativity \cite{BD71} with Berger's power inequality, proved via roots of unity following Pearcy \cite{Pe66} (see \cite[p.~322]{GTZ75}). It is a statement about the constant exactly $1$ and gives no information about larger constants. Part~(\ref{it:above}) is the consequence noted in \cite{LMV26} immediately after Theorem~1.6 (with exponent $\alpha_K=(K-1)/(C+K-1)$, answering a version of \cite[Question~6.1]{CTY25}), here with the smaller constant $C=6+\delta$ from the following theorem:
+
+\begin{theorem}\label{thm:six}
+Let $\alpha\in(0,1)$, $n\ge1$ and $\delta>0$. There are $T\in M_{2n}(\C)$ and $N\in\N$ with
+\[
+\Ks(T)\le1+(6+\delta)\frac{\alpha}{1-\alpha},\qquad \nrm{T^N}\ge\Bigl(\frac{n+1}2\Bigr)^\alpha,\qquad T^{2N}=1 .
+\]
+\end{theorem}
+\leannote{\lean{hilbert_polynomial_growth}}
+
+Here $6=2\cdot3$; the factor $2$ bounds the norm of a multiplier by its variation and is taken from \cite{Ser26a}, the factor $3$ is the variation bound of Section~\ref{sec:tower}. In \cite{LMV26} the factors are $5$ and $10$. In contrast to \cite{LMV26} the eigenvalues here depend on $n$ and $\delta$. A formal proof of the exponential form of Theorem~\ref{thm:lmv} with $195$ in place of $50$ is contained in \cite{Ser26b}, where it is also shown that the variation exceeds $5/2$ for the eigenvalues used there; so the method gives no constant below $5$ for them.
+
+Before \cite{LMV26} only logarithmic lower bounds at a fixed strong Kreiss constant were known for the Euclidean norm: an unpublished example of McCarthy; matrices with $\Ks\le K_a$ and $\nrm{T_n^n}\gtrsim_a(\log(n+1))^a$ for each $a>0$, which can be read off from the proof of \cite[Proposition~4.9]{CCEL20}; and a doubly logarithmic bound with $\Ks\le1+\varepsilon$ in \cite[Remark~3.7]{CTY25}. In the second example the large power is $n$. Our $N$, like the one in \cite{LMV26}, is doubly exponential in the dimension. This is forced to some extent: $\nrm{T^m}\le\Ks(T)\sqrt{2\pi(m+1)}$ on every Banach space \cite{LN91} (see \cite[Section~1]{DLV24}), so that growth of order $d$ needs $N\gtrsim d^2$, and on Hilbert spaces the powers of a strongly Kreiss bounded operator grow at most polylogarithmically \cite{CCEL20}.
+
+Our last result concerns \cite[Theorem~1.4(i)]{LMV26}.
+
+\begin{theorem}\label{thm:cayley}
+Let $\alpha\in(0,1)$, $n\ge1$ and $h>0$. There is an invertible $A\in M_{2n}(\C)$ such that, with $C=(1+\frac h2A)(1-\frac h2A)^{-1}$,
+\begin{gather*}
+\nrm{\ee^{tA}}\le1+8\,\frac{\alpha}{1-\alpha}\quad(t\ge0),\qquad \Kr(C)\le1+2\pi\,\frac{\alpha}{1-\alpha},\\
+\sup_{m\ge0}\nrm{C^m}\ge\Ks(C)\ge\frac{\ee^{-\pi}}2\Bigl(\frac{n+1}2\Bigr)^\alpha .
+\end{gather*}
+\end{theorem}
+\leannote{\lean{cayley_strong_kreiss_growth}}
+
+The theorem is due to \cite{LMV26}, where both upper bounds are stated with the constant $50$. Their proof gives $5\pi$ for $\Kr(C)$; the values here come from the multiplier factor $2$. The semigroup bound is the one of \cite{Ser26a}.
+
+\section{The two forms of the strong Kreiss condition}\label{sec:forms}
+
+It is well known that $\Ks(T)$ is also the least $K$ with
+\begin{equation}\label{eq:exp}
+\nrm{\ee^{zT}}\le K\ee^{\abs z}\qquad(z\in\C);
+\end{equation}
+see \cite[Proposition~1.1]{Ne97} and \cite{LMV26}. Since all bounds below are proved for \eqref{eq:exp}, and since the constants matter, we include a proof. It works in every unital complex Banach algebra whose unit has norm one.
+
+\begin{proposition}\label{prop:forms}
+For every $K$ the conditions \eqref{eq:res} and \eqref{eq:exp} are equivalent.
+\end{proposition}
+\leannote{\lean{resolventBound_iff_expBound}, \lean{ExpBound.resolventBound}, \lean{ResolventBound.expBound}}
+\begin{proof}
+Assume \eqref{eq:exp}. Let $z=\rho w$ with $\rho>1$ and $\abs w=1$, and put $S=w^{-1}T$, so that $\nrm{\ee^{tS}}\le K\ee^t$ for $t\ge0$. Then $R=\int_0^\infty\ee^{-\rho t}\ee^{tS}\,\mathrm dt$ converges, and integration of the derivative of the integrand gives $R(\rho-S)=(\rho-S)R=1$. If $b$ satisfies $\nrm{\ee^{tS}b}\le c\,\ee^t$ for all $t\ge0$, then
+\[
+\nrm{\ee^{tS}Rb}\le\int_0^\infty\ee^{-\rho u}c\,\ee^{t+u}\,\mathrm du=\frac c{\rho-1}\,\ee^t .
+\]
+Starting from $b=1$, $c=K$ and iterating we get $\nrm{\ee^{tS}R^k}\le K(\rho-1)^{-k}\ee^t$, and $t=0$ is \eqref{eq:res}.
+
+Conversely, assume \eqref{eq:res} and let $w\ne0$ and $n>\abs w$. With $z=n/w$ we have $1-\frac wnT=z^{-1}(z-T)$, hence
+\[
+\Bigl\lVert\Bigl(1-\frac wnT\Bigr)^{-n}\Bigr\rVert\le\frac{\abs z^nK}{(\abs z-1)^n}=K\Bigl(1-\frac{\abs w}n\Bigr)^{-n}.
+\]
+As $n\to\infty$, $(1-\frac wnT)^n\to\ee^{-wT}$, and \eqref{eq:exp} follows. For $w=0$ it says $K\ge1$, which follows from \eqref{eq:res} with $k=1$ and $\abs z\to\infty$.
+\end{proof}
+
+If $\nrm{T^m}\le K$ for all $m\ge 0$, then \eqref{eq:exp} holds, by the power series; this is the inequality $\Ks(T)\le\sup_m\nrm{T^m}$.
+\leannote{\lean{expBound_of_norm_pow_le}}
+
+\section{The constant one on Hilbert spaces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hilbert}\textup{(\ref{it:one})}]
+Suppose that \eqref{eq:exp} holds with $K=1$. For $\abs u=1$ and $S=uT$ the function $t\mapsto\nrm x^2\ee^t-\re\ip{\ee^{tS}x,x}$ is nonnegative on $[0,\infty)$ and vanishes at $0$; so its derivative there, $\nrm x^2-\re\ip{Sx,x}$, is nonnegative. Hence $\abs{\ip{Tx,x}}\le\nrm x^2$ for all $x$. Conversely, if this holds, then $\ee^{-2t}\nrm{\ee^{tS}x}^2$ is decreasing in $t$, which gives \eqref{eq:exp} with $K=1$.
+
+Let now $\abs{\ip{Tx,x}}\le\nrm x^2$ for all $x$, let $m\ge1$, and let $\omega$ be a primitive $m$-th root of unity. Put
+\[
+x_j=\frac1m\sum_{k=0}^{m-1}\omega^{jk}T^kx,\qquad 0\le j<m.
+\]
+Then $\sum_jx_j=x$ and $(1-\omega^jT)x_j=\frac1m(1-T^m)x$, and therefore
+\[
+\frac1m\re\ip{(1-T^m)x,x}=\sum_{j=0}^{m-1}\re\ip{(1-\omega^jT)x_j,x_j}\ge0 .
+\]
+Thus $\re\ip{T^mx,x}\le\nrm x^2$. Applying this to $wT$ with $\abs w=1$ and arbitrary $w^m$ we get $\abs{\ip{T^mx,x}}\le\nrm x^2$, and polarisation gives $\nrm{T^m}\le2$. For $T(x_0,x_1)=(2x_1,0)$ on $\C^2$ the numerical radius is $1$ and $\nrm T=2$.
+\end{proof}
+\leannote{\lean{NumRadiusLeOne.pow}, \lean{NumRadiusLeOne.norm_le_two}, \lean{sum_pearcyVec}, \lean{sub_apply_pearcyVec}}
+
+\section{Unimodular towers}\label{sec:tower}
+
+The upper bounds in Theorems~\ref{thm:l1} and~\ref{thm:six} rest on the following lemma.
+
+\begin{proposition}\label{prop:tower}
+For every $d\ge1$ and $\delta>0$ there are unimodular $\zeta_0,\dots,\zeta_{d-1}$ and $N\in\N$ with $\zeta_j^N=(-1)^j$ such that, for $F_j=F_j(z)=\exp(z\zeta_j-\abs z)$,
+\[
+\abs{F_j}+\sum_{i=j}^{d-2}\abs{F_i-F_{i+1}}\le3+\delta\qquad(z\in\C,\ 0\le j<d).
+\]
+\end{proposition}
+\leannote{\lean{exists_tower}}
+
+\begin{proof}
+We follow \cite{LMV26}, replacing their base $3$ by an odd integer $Q$. Let $D_j=\abs{\zeta_j-1}$. We need two properties of the sequence, for a small $c>0$:
+\begin{equation}\label{eq:tower}
+D_{j+1}\le\tfrac16D_j,\qquad D_{j+1}\le c\,D_j^2 .
+\end{equation}
+Fix $\eta>0$ (later we take $\eta=\delta/(2d+2)$), let $M\ge0$ satisfy $\ee^{-M}\le\eta$, and choose an odd integer $Q\ge25$ so large that $18cM\le\eta$ with $c=2/Q$. Put $\zeta_j=\exp(\ii\theta_j)$ with $\theta_j=\pi\epsilon_jQ^{-(2^{j+1}-1)}$, where $\epsilon_j=2$ for even $j$ and $\epsilon_j=1$ for odd $j$. From $2Q^{-(2^{j+1}-1)}\le D_j\le2\pi Q^{-(2^{j+1}-1)}$ one gets \eqref{eq:tower} with $c=2/Q$. For $N=Q^{2^{d+1}-1}$ the quotient $N/Q^{2^{j+1}-1}$ is an odd integer, so that $\zeta_j^N=(-1)^j$.
+
+Let $z\ne0$, $r=\abs z$ and $u_j=\abs{z\zeta_j/r-1}$. Then $\abs{F_j}=\exp(-ru_j^2/2)\le1$, and $\abs{F_i-F_j}\le r\abs{\zeta_i-\zeta_j}$, because the exponential function is $1$-Lipschitz on the left half-plane. Moreover $\abs{u_i-u_j}\le\abs{\zeta_i-\zeta_j}$ and $\abs{\zeta_i-\zeta_j}\ge\abs{D_i-D_j}$. We claim that there is an index $q$ such that
+\begin{equation}\label{eq:q}
+\abs{F_i}\le\eta\quad(i<q),\qquad \abs{F_i-F_{i+1}}\le2\eta\quad(i>q).
+\end{equation}
+
+Note first that $rD^2\ge18M$ and $u_j\ge D/3$ imply $\abs{F_j}\le\ee^{-M}\le\eta$.
+
+\emph{Case 1: there is $p$ with $rD_p^2\ge18M$ and $u_p<D_p/3$.} For $i>p$ we have $D_i\le D_p/6$ and $u_i\ge D_p-D_i-u_p\ge D_p/3$, so $\abs{F_i}\le\eta$. For $i<p$ we have $D_p\le D_i/6$ and $u_i\ge D_i-D_p-u_p\ge D_i/3$, and again $\abs{F_i}\le\eta$. So \eqref{eq:q} holds with $q=p$.
+
+\emph{Case 2: there is no such $p$.} Then $\abs{F_i}\le\eta$ whenever $rD_i^2\ge18M$. If this holds for all $i<d$, take $q=d$. Otherwise let $q$ be the first index with $rD_q^2<18M$. For $i>q$,
+\[
+\abs{F_i-F_{i+1}}\le r(D_i+D_{i+1})\le2rD_{q+1}\le2c\,rD_q^2\le36cM\le2\eta .
+\]
+
+From \eqref{eq:q} and $\abs{F_i}\le1$ we get $\abs{F_{q-1}-F_q}\le1+\eta$ and $\abs{F_q-F_{q+1}}\le2$, while all other differences are at most $2\eta$. If $j<q$, then $\abs{F_j}\le\eta$ and the sum in the proposition is at most $3+2d\eta$; if $j\ge q$, then the difference with index $q-1$ is absent, $\abs{F_j}\le1$, and the bound is the same. It remains to take $\eta=\delta/(2d+2)$. For $z=0$ the left-hand side is $1$.
+\end{proof}
+\leannote{\lean{IsTower.exists_index}, \lean{tail_variation_le}, \lean{towerPoint_isTower}, \lean{towerPoint_pow}}
+
+\begin{remark}
+A bound for the variation of the same type, $10$ for a fixed infinite sequence, is the main step of the proof of Theorem~\ref{thm:lmv} in \cite{LMV26}, and the bound $39$ for sequences satisfying a condition like \eqref{eq:tower} is proved in \cite{Ser26b}. The number $3$ appears because only one of the values $F_i$ can lie strictly between the regime where $F_i$ is small and the regime where $F_i$ is close to $F_{i+1}$.
+\end{remark}
+
+\section{Linear growth on \texorpdfstring{$\ell^1_d$}{l1}}
+
+Let $(e_i)_{0\le i<d}$ be the unit vectors of $\ell^1_d$ and $x_i=e_i-e_{i+1}$ for $i<d-1$, $x_{d-1}=e_{d-1}$. For $\xi\in\C^d$ let $\Delta_\xi$ be the operator with $\Delta_\xi x_i=\xi_ix_i$.
+
+\begin{lemma}\label{lem:summing}
+$\displaystyle\nrm{\Delta_\xi}=\max_{0\le j<d}\Bigl(\abs{\xi_j}+\sum_{i=j}^{d-2}\abs{\xi_i-\xi_{i+1}}\Bigr)$ as an operator on $\ell^1_d$.
+\end{lemma}
+\begin{proof}
+Since $e_j=\sum_{i\ge j}x_i$, we have $\Delta_\xi e_j=\xi_je_j+\sum_{i>j}(\xi_i-\xi_{i-1})e_i$, and the norm of an operator on $\ell^1_d$ is the largest norm of the images of the unit vectors.
+\end{proof}
+\leannote{\lean{norm_summingMul_le} (upper bound), \lean{le_norm_summingMul} (lower bound from $j=0$), \lean{summingMul_basis}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:l1}]
+Let $\zeta_j$ and $N$ be as in Proposition~\ref{prop:tower} and $T=\Delta_\zeta$. Since $\ee^{zT}=\ee^{\abs z}\Delta_{F(z)}$, Lemma~\ref{lem:summing} and Proposition~\ref{prop:tower} give $\nrm{\ee^{zT}}\le(3+\delta)\ee^{\abs z}$, and Proposition~\ref{prop:forms} applies. The eigenvalues of $T^m$ are unimodular, so $\nrm{T^m}\le1+2(d-1)$ by the lemma. For $m=N$ they are $1,-1,1,\dots$, and the term $j=0$ in the lemma is $1+2(d-1)$. Finally $\zeta_j^{2N}=1$.
+\end{proof}
+
+\begin{remark}
+The basis $(x_i)$ is, up to the order and the signs, the difference basis of $\ell^1$, a standard example of a conditional basis with bounded partial sum projections. The scheme, namely a multiplier with respect to a conditional basis whose eigenvalues have bounded exponential variation but alternate at one power, is that of \cite{LMV26}. Only the space is changed.
+\end{remark}
+
+\section{Renorming}
+
+\begin{proposition}\label{prop:renorm}
+Let $X$ be a Banach space and let $T$ satisfy \eqref{eq:exp} with constant $K$. Then
+\[
+\nrm x_T=\sup_{z\in\C}\ee^{-\abs z}\nrm{\ee^{zT}x}
+\]
+is a norm on $X$ with $\nrm x\le\nrm x_T\le K\nrm x$, and in this norm $T$ satisfies \eqref{eq:exp} with constant $1$.
+\end{proposition}
+\leannote{\lean{exists_renorming}, \lean{norm_orbitMap_exp_le}, \lean{norm_le_mul_norm_conj}}
+\begin{proof}
+The equivalence of the norms is clear, and $\ee^{-\abs z}\nrm{\ee^{zT}\ee^{wT}x}\le\ee^{\abs w}\ee^{-\abs{z+w}}\nrm{\ee^{(z+w)T}x}\le\ee^{\abs w}\nrm x_T$.
+\end{proof}
+
+If $S$ is any operator on $X$, then its norm with respect to $\nrm\cdot_T$ is at least $K^{-1}\nrm S$. With $X=\ell^1_d$, $T$ from Theorem~\ref{thm:l1} and $S=T^N$ we obtain Corollary~\ref{cor:one}. On a Hilbert space the new norm is in general not a Hilbert space norm, which is why Theorem~\ref{thm:hilbert}(\ref{it:one}) is not in conflict with Corollary~\ref{cor:one}.
+
+\section{Hilbert spaces: constants above one}
+
+Let $\alpha\in(0,1)$ and let $z_0,\dots,z_{2n-1}$ be the basis of $\C^{2n}$ constructed in \cite[Proposition~2.1]{LMV26} after Ansorena \cite{An23}. For $\xi\in\C^{2n}$ let $\Delta_\xi$ be the matrix with $\Delta_\xi z_k=\xi_kz_k$. We use the estimate
+\begin{equation}\label{eq:mult}
+\nrm{\Delta_\xi}\le\max_k\abs{\xi_k}+\frac{2\alpha}{1-\alpha}\sum_{k=0}^{2n-2}\abs{\xi_k-\xi_{k+1}}
+\end{equation}
+of \cite{Ser26a} (with the factor $5$ in place of $2$ in \cite{LMV26}). It rests on the exact norm of oblique prefix projections of Toeplitz bases, a form of a classical theorem of Verbitskii and Krupnik \cite{VK77} on the Riesz projection; the history is described in \cite{Ser26a}. In addition, for $\xi_k=(-1)^k$,
+\begin{equation}\label{eq:alt}
+\nrm{\Delta_\xi}\ge\Bigl(\frac{n+1}2\Bigr)^\alpha .
+\end{equation}
+\leannote{\lean{norm_blockCalc_le}, \lean{le_norm_blockCalc_alternating}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six} and of Theorem~\ref{thm:hilbert}\textup{(\ref{it:above})}]
+Take $\zeta_0,\dots,\zeta_{2n-1}$ and $N$ from Proposition~\ref{prop:tower} with $\delta/2$ and $T=\Delta_\zeta$. The case $j=0$ of the proposition bounds the variation of $F(z)$ by $3+\delta/2$, and \eqref{eq:mult} gives $\ee^{-\abs z}\nrm{\ee^{zT}}\le1+(6+\delta)\frac\alpha{1-\alpha}$. The lower bound is \eqref{eq:alt}. For Theorem~\ref{thm:hilbert}(\ref{it:above}) take $\alpha=a$, for which $\frac a{1-a}=\frac{K-1}{6+\delta}$.
+\end{proof}
+
+\section{Cayley transforms}
+
+Let $y_0=1$, $y_{k+1}=y_k^2+1$, $\mu_k=-1+\ii y_{k+1}$ and $A_nz_k=\mu_k^{-1}z_k$ for $0\le k<2n$. These are the matrices of \cite{LMV26}. By \cite{Ser26a}, $\nrm{\ee^{tA_n}}\le1+8\frac{\alpha}{1-\alpha}$ for $t\ge0$. Moreover $\ee^{\pi\mu_k}=\ee^{-\pi}(-1)^{k}$, because $y_{k+1}$ has the parity of $k$, and so $\nrm{\ee^{\pi A_n^{-1}}}\ge\ee^{-\pi}(\frac{n+1}2)^\alpha$ by \eqref{eq:alt}.
+\leannote{\lean{norm_exp_gen_le}, \lean{le_norm_exp_pi_genInv}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cayley}]
+We follow \cite[Theorem~1.4(i)]{LMV26}, with the multiplier factor $2$ from \eqref{eq:mult} in place of $5$ and a direct chord--arctangent bound for the variation. For $\kappa>0$ let $C_\kappa=(1+\kappa A_n)(1-\kappa A_n)^{-1}$; its eigenvalues are $\tau_k=\frac{\mu_k+\kappa}{\mu_k-\kappa}$, and $\abs{\tau_k}\le1$. Let $\abs z>1$. With $w=\kappa\frac{z+1}{z-1}$ one computes
+\[
+\frac1{z-\tau_k}=\frac1{z-1}+\frac{2\kappa}{(z-1)^2}\cdot\frac1{\mu_k-w},\qquad \re w=\frac{\kappa(\abs z^2-1)}{\abs{z-1}^2}>0 .
+\]
+The points $\mu_k-w$ lie on the line $\re=-V$ with $V=1+\re w$, in the order of their imaginary parts. For real $s\le t$,
+\[
+\Bigl\lvert\frac1{-V+\ii Vs}-\frac1{-V+\ii Vt}\Bigr\rvert=\frac{\sin(\arctan t-\arctan s)}V\le\frac{\arctan t-\arctan s}V ,
+\]
+so the variation of $k\mapsto(\mu_k-w)^{-1}$ is at most $\pi/V$. Since $V>\re w$, the variation of $\xi_k=\frac{\abs z-1}{z-\tau_k}$ is at most
+\[
+\frac{2\kappa(\abs z-1)}{\abs{z-1}^2}\cdot\frac\pi{\re w}=\frac{2\pi}{\abs z+1}\le\pi ,
+\]
+and $\abs{\xi_k}\le1$. By \eqref{eq:mult}, $\Kr(C_\kappa)\le1+2\pi\frac\alpha{1-\alpha}$, for every $\kappa>0$.
+
+At $z=-3$ the matrix $(-2(-3-C_\kappa)^{-1})^m$ with $\kappa=m/\pi$ has the eigenvalues
+\[
+\Bigl(1+\frac{\pi\mu_k}{m-2\pi\mu_k}\Bigr)^m\longrightarrow\ee^{\pi\mu_k}\qquad(m\to\infty),
+\]
+so it converges to $\ee^{\pi A_n^{-1}}$. For large $m$ its norm is at least $\frac12\ee^{-\pi}(\frac{n+1}2)^\alpha$, and it is at most $\Ks(C_\kappa)$ by \eqref{eq:res}. Put $A=\frac{2\kappa}hA_n$ with such a $\kappa$.
+\end{proof}
+\leannote{\lean{variation_resolvent_le}, \lean{cayleyBlock_kreissBound}, \lean{tendsto_resolvent_symbol}, \lean{chord_le_arctan}}
+
+\section{The formalisation}
+
+The library uses Lean~4.36.0 and Mathlib. Conditions \eqref{eq:res} and \eqref{eq:exp} are the predicates \lean{ResolventBound} and \lean{ExpBound} on elements of a complex Banach algebra; the first includes the invertibility of $z-T$ for $\abs z>1$. The equivalence is proved for algebras whose unit has norm one, so for operators on spaces $X\ne\{0\}$. An inequality $\Ks(T)\le K$ is expressed by \lean{ExpBound} with the constant $K$; that $\Ks(T)\ge1$ is \lean{ExpBound.norm_one_le}. The space $\ell^1_d$ is \lean{EllOne}; matrices carry the Euclidean operator norm. In Corollary~\ref{cor:one} the space $Y$ is the image of $\ell^1_d$ under the map $x\mapsto(\ee^{-\abs z}\ee^{zT}x)_{z\in\C}$ into the bounded continuous functions.
+
+Four modules, \texttt{BinomialCoefficients}, \texttt{PrefixBound}, \texttt{BlockCalculus} and \texttt{Variation}, together with parts of \texttt{AlternatingMultiplier}, \texttt{InverseBlocks} and \texttt{CayleyBlocks}, are identical to v1.0.0 of \cite{Ser26a} by the same author and are not new. They contain the basis, the multiplier estimate \eqref{eq:mult} and the semigroup bound. Mathlib~4.36.0 does not include Kreiss bounds or $C_0$-semigroups. The Lean~4 library Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) develops Kreiss constants (\nolinkurl{Analysis/Normed/Algebra/Kreiss.lean}), Ritt operators (\nolinkurl{Analysis/Normed/Algebra/Ritt.lean}), power-bounded operators (\nolinkurl{Analysis/Normed/Operator/PowerBounded.lean}), Cayley transforms of dissipative Hilbert-space operators (\nolinkurl{Analysis/InnerProductSpace/Contraction/Cayley.lean}), and strongly continuous semigroups (\nolinkurl{Analysis/Semigroups/}); the strong Kreiss condition and \texttt{numericalRange} were not found there, and Tau~Ceti is not imported here.
+
+The upper bound \eqref{eq:kmt}, the statement for $\ell^\infty_d$, and the equality in Lemma~\ref{lem:summing} (where both inequalities needed are formalised) are quoted above without formal proof. From \cite{LMV26} we do not treat the lower bound for the powers of the Cayley transforms of one infinite-dimensional generator in Theorem~1.4(ii), nor Corollary~1.5 on the Crank--Nicolson scheme. Their infinite-dimensional theorem on the doubly logarithmic growth of $\ee^{tA^{-1}}$, Theorem~1.2(ii), is formalised in \cite{Ser26a}. The finite-dimensional Theorem~1.1 of \cite{LMV26} has a formal proof by its authors \cite{LMM26Lean}, which we have not used.
+
+The public declarations, by module, are the following.
+%BEGIN
+{\small\raggedright
+\paragraph{\texttt{StrongKreissCondition}} (Section~2) \lean{ResolventBound}, \lean{ExpBound}, \lean{ExpBound.mono}, \lean{ExpBound.norm_one_le}, \lean{ExpBound.smul}, \lean{laplaceKernel}, \lean{laplace}, \lean{hasDerivAt_laplaceKernel}, \lean{laplaceKernel_comm}, \lean{continuous_laplaceKernel}, \lean{norm_laplaceKernel_le}, \lean{integrableOn_laplaceKernel}, \lean{tendsto_laplaceKernel}, \lean{laplace_mul}, \lean{laplace_step}, \lean{norm_laplace_pow_le}, \lean{ExpBound.resolventBound}, \lean{norm_pow_sub_pow_le}, \lean{norm_exp_le_exp_norm}, \lean{tendsto_one_add_smul_pow}, \lean{ResolventBound.expBound}, \lean{resolventBound_iff_expBound}.
+
+\paragraph{\texttt{HilbertConstantOne}} (Section~3) \lean{NumRadiusLeOne}, \lean{NumRadiusLeOne.smul}, \lean{numRadiusLeOne_of_re}, \lean{pearcyVec}, \lean{sum_pearcyVec}, \lean{sub_apply_pearcyVec}, \lean{re_inner_pow_le}, \lean{NumRadiusLeOne.pow}, \lean{NumRadiusLeOne.norm_le_two}, \lean{hasDerivAt_exp_apply}, \lean{ExpBound.numRadiusLeOne}, \lean{NumRadiusLeOne.expBound}, \lean{expBound_one_iff}, \lean{norm_pow_le_two_of_expBound_one}, \lean{twoNilpotent}, \lean{twoNilpotent_sharp}.
+
+\paragraph{\texttt{UnimodularTower}} (Section~4) \lean{dampedExp}, \lean{IsTower}, \lean{IsTower.antitone}, \lean{IsTower.sixth_of_lt}, \lean{dampedExp_re_nonpos}, \lean{norm_dampedExp_le_one}, \lean{norm_dampedExp_sub_le}, \lean{norm_dampedExp_le_of_far}, \lean{IsTower.exists_index}, \lean{tail_variation_le}, \lean{towerAngle}, \lean{towerPoint}, \lean{norm_towerPoint}, \lean{towerPoint_pow_self}, \lean{towerPoint_pow}, \lean{towerPoint_isTower}, \lean{exists_tower}.
+
+\paragraph{\texttt{SummingBasis}} (Section~5) \lean{EllOne}, \lean{coord}, \lean{coord_fin}, \lean{norm_eq_sum_coord}, \lean{coord_add}, \lean{coord_smul}, \lean{summingValue}, \lean{summingMul}, \lean{coord_summingMul}, \lean{ext_coord}, \lean{summingMul_basis}, \lean{sum_coord_summingMul}, \lean{summingMul_mul}, \lean{summingMul_one}, \lean{summingMul_congr}, \lean{summingMul_add}, \lean{summingMul_smul}, \lean{summingMul_pow}, \lean{summingHom}, \lean{exp_summingMul}, \lean{norm_summingMul_le}, \lean{le_norm_summingMul}, \lean{ellOne_linear_growth}.
+
+\paragraph{\texttt{Renorming}} (Section~6) \lean{norm_orbit_le}, \lean{orbitFun}, \lean{orbitMap}, \lean{orbitMap_apply}, \lean{norm_le_orbitMap}, \lean{norm_orbitMap_le}, \lean{orbitMap_injective}, \lean{norm_orbitMap_exp_le}, \lean{exists_renorming}, \lean{norm_le_mul_norm_conj}, \lean{linear_growth_constant_one}.
+
+\paragraph{\texttt{BinomialCoefficients}} (coefficients of $(1-x)^{-\theta}$; from \cite{Ser26a}) \lean{coef}, \lean{coef_zero}, \lean{coef_succ}, \lean{coef_pos}, \lean{coef_shift}, \lean{coef_zero_param}, \lean{sum_coef}, \lean{coef_conv}, \lean{coef_conv_range}, \lean{coef_partial_conv}, \lean{coef_eq_Gamma}, \lean{sum_coef_div_le}, \lean{Gamma_sq_le}, \lean{sum_coef_sq_le}.
+
+\paragraph{\texttt{PrefixBound}} (prefix projections; from \cite{Ser26a}) \lean{l2_norm_le_of_sq}, \lean{schur_test}, \lean{toep}, \lean{toep_apply}, \lean{prefixProj}, \lean{toep_prefix_toep}, \lean{prefixProj_self}, \lean{toep_mul}, \lean{toep_zero}, \lean{prefix_entry}, \lean{gamma_quotient_eq_tan}, \lean{prefix_bound}.
+
+\paragraph{\texttt{BlockCalculus}} (the block basis and \eqref{eq:mult}; from \cite{Ser26a}) \lean{pos}, \lean{pos_lt}, \lean{basisMat}, \lean{basisInv}, \lean{toep_mul_neg}, \lean{toep_neg_mul}, \lean{basisMat_mul_basisInv}, \lean{basisInv_mul_basisMat}, \lean{blockCalc}, \lean{blockCalc_mul}, \lean{blockCalc_one}, \lean{blockCalc_congr}, \lean{eigProj}, \lean{blockCalc_eq_sum}, \lean{blockCalc_smul}, \lean{blockCalc_add}, \lean{blockCalc_mul_eigProj}, \lean{exp_blockCalc}, \lean{blockCalc_eq_fromBlocks}, \lean{norm_mulVec_sq_le}, \lean{norm_fromBlocks_diag_le}, \lean{norm_fromBlocks_anti_le}, \lean{norm_orthonormal_part_le}, \lean{norm_conj_diagonal_sub_le}, \lean{norm_rankOne_sub_le}, \lean{toep_col_sq_le}, \lean{toep_row_sq_le}, \lean{norm_offDiagonal_sub_le}, \lean{variation}, \lean{variation_nonneg}, \lean{sum_half_diff_le}, \lean{sum_mean_diff_le}, \lean{multiplier_constant}, \lean{norm_blockCalc_le}.
+
+\paragraph{\texttt{AlternatingMultiplier}} (\eqref{eq:alt}; mostly from \cite{Ser26a}) \lean{coef_growth}, \lean{sum_toep_entries}, \lean{corner_sum_le}, \lean{blockCalc_alternating}, \lean{le_norm_blockCalc_alternating}, \lean{blockCalc_pow}.
+
+\paragraph{\texttt{HilbertPolynomialGrowth}} (Section~7) \lean{hilbert_polynomial_growth}, \lean{hilbert_growth_above_one}, \lean{matrix_norm_pow_le_two}.
+
+\paragraph{\texttt{Variation}} (the numbers $\mu_k$; from \cite{Ser26a}) \lean{y}, \lean{y_succ}, \lean{y_pos}, \lean{y_le_succ}, \lean{y_mono}, \lean{two_le_y}, \lean{five_le_y}, \lean{pow_five_mul_le}, \lean{mu}, \lean{ev}, \lean{mu_re}, \lean{mu_im}, \lean{mu_ne_zero}, \lean{ev_mul_mu}, \lean{norm_mu_sq}, \lean{ev_re}, \lean{y_le_norm_mu}, \lean{norm_mu_sub}, \lean{norm_ev_sub_le}, \lean{variation_ev_le}, \lean{norm_ev_le_one}, \lean{variation_mu}, \lean{norm_exp_sub_exp_le}, \lean{shiftedExp}, \lean{modulus}, \lean{norm_shiftedExp}, \lean{gap_nonneg}, \lean{modulus_le_one}, \lean{modulus_pos}, \lean{norm_shiftedExp_sub_le_add}, \lean{norm_shiftedExp_sub_le_lip}, \lean{sum_modulus_le}, \lean{variation_shiftedExp_le}.
+
+\paragraph{\texttt{InverseBlocks}} (the blocks $A_n$; mostly from \cite{Ser26a}) \lean{gen}, \lean{genInv}, \lean{gen_mul_genInv}, \lean{genInv_mul_gen}, \lean{exp_smul_blockCalc}, \lean{norm_exp_gen_le}, \lean{exp_pi_mu}, \lean{y_parity}, \lean{exp_pi_genInv}, \lean{le_norm_exp_pi_genInv}.
+
+\paragraph{\texttt{CayleyBlocks}} (Section~8) \lean{KreissBound}, \lean{ResolventBound.kreissBound}, \lean{expBound_of_norm_pow_le}, \lean{cayEv}, \lean{mu_sub_ne_zero}, \lean{norm_cayEv_le}, \lean{chord_le_arctan}, \lean{norm_inv_sub_inv_le}, \lean{variation_resolvent_le}, \lean{cayleyBlock}, \lean{blockCalc_const}, \lean{cayleyBlock_isCayley}, \lean{sub_cayEv_ne_zero}, \lean{resolvent_cayleyBlock}, \lean{cayleyBlock_kreissBound}, \lean{tendsto_resolvent_symbol}, \lean{tendsto_blockCalc}, \lean{cayley_strong_kreiss_growth}.
+
+}
+%END
+
+\begin{thebibliography}{99}
+\bibitem{An23} J.~L.~Ansorena, \emph{Fourier coefficients of functions in power-weighted $L_2$-spaces and conditionality constants of bases in Banach spaces}, Proc. Roy. Soc. Edinburgh Sect.~A 153 (2023), no.~3, 784--810.
+\bibitem{BD71} F.~F.~Bonsall and J.~Duncan, \emph{Numerical Ranges of Operators on Normed Spaces and of Elements of Normed Algebras}, London Math. Soc. Lecture Note Ser. 2, Cambridge Univ. Press, 1971.
+\bibitem{CTY25} N.~Chalmoukis, G.~Tsikalas and D.~Yakubovich, \emph{Operators with small Kreiss constants}, J. Anal. Math. (2026), \href{https://doi.org/10.1007/s11854-026-0466-8}{doi:10.1007/s11854-026-0466-8}; arXiv:2512.10025.
+\bibitem{CCEL20} G.~Cohen, C.~Cuny, T.~Eisner and M.~Lin, \emph{Resolvent conditions and growth of powers of operators}, J. Math. Anal. Appl. 487 (2020), 124035; arXiv:1912.10507.
+\bibitem{Cr71} M.~J.~Crabb, \emph{The power inequality on normed spaces}, Proc. Edinburgh Math. Soc. (2) 17 (1971), 237--240.
+\bibitem{DLV24} C.~Deng, E.~Lorist and M.~Veraar, \emph{Strongly Kreiss bounded operators in UMD Banach spaces}, Semigroup Forum 108 (2024), 594--625; arXiv:2311.01436.
+\bibitem{GTZ75} M.~Goldberg, E.~Tadmor and G.~Zwas, \emph{The numerical radius and spectral matrices}, Linear and Multilinear Algebra 2 (1975), 317--326.
+\bibitem{Kr94} J.~F.~B.~M.~Kraaijevanger, \emph{Two counterexamples related to the Kreiss matrix theorem}, BIT 34 (1994), 113--119.
+\bibitem{LT84} R.~J.~LeVeque and L.~N.~Trefethen, \emph{On the resolvent condition in the Kreiss matrix theorem}, BIT 24 (1984), 584--591.
+\bibitem{LMV26} E.~Lorist, M.~Meyries and M.~Veraar, \emph{A solution to the inverse generator problem and related questions}, arXiv:2608.06272v3.
+\bibitem{LMM26Lean} E.~Lorist, M.~Meyries and M.~Veraar, \emph{Lean~4 formalization of Theorem~1.1 of ``A solution to the inverse generator problem and related questions''}, 2026, \url{https://github.com/zoowirt/inverse-generator-lean}, tag \texttt{release\_v1} (commit \texttt{f4e6d5a}).
+\bibitem{LN91} C.~Lubich and O.~Nevanlinna, \emph{On resolvent conditions and stability estimates}, BIT 31 (1991), 293--313.
+\bibitem{Ne97} O.~Nevanlinna, \emph{On the growth of the resolvent operators for power bounded operators}, in: Linear Operators, Banach Center Publ. 38, 1997, 247--264.
+\bibitem{Nik13} N.~Nikolski, \emph{Sublinear dimension growth in the Kreiss Matrix Theorem}, St. Petersburg Math. J. 25 (2014), 361--396, \href{https://doi.org/10.1090/S1061-0022-2014-01295-2}{doi:10.1090/S1061-0022-2014-01295-2}.
+\bibitem{Pe66} C.~Pearcy, \emph{An elementary proof of the power inequality for the numerical radius}, Michigan Math. J. 13 (1966), 289--291.
+\bibitem{Ser26a} D.~Serikov, \emph{Separated constants for the Hilbert space inverse generator problem and Cayley transforms without strong Kreiss bounds}, version 1.0.0, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25546726}{doi:10.5281/zenodo.25546726}.
+\bibitem{Ser26b} D.~Serikov, \emph{Instability of diagonal Pad\'e approximants of bounded semigroups and non-generation on conditional Schauder bases}, version 1.0.3, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25236980}{doi:10.5281/zenodo.25236980}.
+\bibitem{Sp91} M.~N.~Spijker, \emph{On a conjecture by LeVeque and Trefethen related to the Kreiss matrix theorem}, BIT 31 (1991), 551--555.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+\bibitem{VK77} I.~\`E.~Verbitski\u\i{} and N.~Ya.~Krupnik, \emph{Exact constants in theorems of K.~I.~Babenko and B.~V.~Khvedelidze on the boundedness of singular integral operator}, Soobshch. Akad. Nauk Gruzin. SSR 85 (1977), no.~1, 21--24 (Russian).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,341 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "l1 power norm, d=1",
+   "value": 1.0,
+   "bound": 1.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 period, d=1",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 strong Kreiss constant (sampled), d=1, delta=0.05",
+   "value": 1.0,
+   "bound": 3.05,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 Kreiss matrix theorem e K d, d=1",
+   "value": 1.0,
+   "bound": 2.7182818285,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 power norm, d=2",
+   "value": 3.0,
+   "bound": 3.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 period, d=2",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 strong Kreiss constant (sampled), d=2, delta=0.05",
+   "value": 2.9979672914,
+   "bound": 3.05,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 Kreiss matrix theorem e K d, d=2",
+   "value": 3.0,
+   "bound": 16.2986400211,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 power norm, d=3",
+   "value": 5.0,
+   "bound": 5.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 period, d=3",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 strong Kreiss constant (sampled), d=3, delta=0.05",
+   "value": 2.9996115668,
+   "bound": 3.05,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 Kreiss matrix theorem e K d, d=3",
+   "value": 5.0,
+   "bound": 24.4613688433,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 power norm, d=4",
+   "value": 7.0,
+   "bound": 7.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 period, d=4",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 strong Kreiss constant (sampled), d=4, delta=0.05",
+   "value": 2.9993578768,
+   "bound": 3.05,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 Kreiss matrix theorem e K d, d=4",
+   "value": 7.0,
+   "bound": 32.6124000544,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 power norm, d=5",
+   "value": 9.0,
+   "bound": 9.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 period, d=5",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "l1 strong Kreiss constant (sampled), d=5, delta=0.05",
+   "value": 2.9996738093,
+   "bound": 3.05,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 Kreiss matrix theorem e K d, d=5",
+   "value": 9.0,
+   "bound": 40.7697940355,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "l1 matrix exponential against the diagonal formula",
+   "value": 0.0,
+   "bound": 0.0,
+   "kind": "eq",
+   "ok": true
+  },
+  {
+   "check": "orbit norm ratio, d=3, delta=0.05",
+   "value": 1.6667132972,
+   "bound": 1.6393442623,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "orbit norm ratio, d=5, delta=0.05",
+   "value": 3.0000193203,
+   "bound": 2.9508196721,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "power norms at numerical radius one",
+   "value": 1.99980002,
+   "bound": 2.0,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "exponentials at numerical radius one",
+   "value": 0.9993790891,
+   "bound": 1.0,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=1, alpha=0.2, delta=0.1",
+   "value": 1.0,
+   "bound": 2.525,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=1, alpha=0.5, delta=0.1",
+   "value": 1.0,
+   "bound": 7.1,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=1, alpha=0.8, delta=0.1",
+   "value": 1.0,
+   "bound": 25.4,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=2, alpha=0.2, delta=0.1",
+   "value": 1.1048578512,
+   "bound": 2.525,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=2, alpha=0.5, delta=0.1",
+   "value": 1.2804099651,
+   "bound": 7.1,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "Hilbert strong Kreiss constant (sampled), n=2, alpha=0.8, delta=0.1",
+   "value": 1.4763858725,
+   "bound": 25.4,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=1, alpha=0.2",
+   "value": 1.0,
+   "bound": 1.0,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=1, alpha=0.5",
+   "value": 1.0,
+   "bound": 1.0,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=1, alpha=0.8",
+   "value": 1.0,
+   "bound": 1.0,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=2, alpha=0.2",
+   "value": 1.1049875621,
+   "bound": 1.0844717712,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=2, alpha=0.5",
+   "value": 1.2807764064,
+   "bound": 1.2247448714,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=2, alpha=0.8",
+   "value": 1.4770329614,
+   "bound": 1.3831618672,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=5, alpha=0.2",
+   "value": 1.2984916604,
+   "bound": 1.2457309396,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=5, alpha=0.5",
+   "value": 1.9097373903,
+   "bound": 1.7320508076,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=5, alpha=0.8",
+   "value": 2.7698977908,
+   "bound": 2.4082246853,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=40, alpha=0.2",
+   "value": 1.9496659189,
+   "bound": 1.8295773378,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=40, alpha=0.5",
+   "value": 5.2475487044,
+   "bound": 4.5276925691,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=40, alpha=0.8",
+   "value": 13.7793543774,
+   "bound": 11.2047736799,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=200, alpha=0.2",
+   "value": 2.6882481796,
+   "bound": 2.5143933092,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=200, alpha=0.5",
+   "value": 11.7023714576,
+   "bound": 10.0249688279,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "alternating multiplier, n=200, alpha=0.8",
+   "value": 49.6128481959,
+   "bound": 39.9698804609,
+   "kind": "ge",
+   "ok": true
+  },
+  {
+   "check": "variation of the resolvent symbols (sampled)",
+   "value": 1.9565630123,
+   "bound": 3.1415926536,
+   "kind": "le",
+   "ok": true
+  },
+  {
+   "check": "resolvent powers at z = -3 against exp(pi mu)",
+   "value": 4e-10,
+   "bound": 1e-06,
+   "kind": "le",
+   "ok": true
+  }
+ ]
+}
